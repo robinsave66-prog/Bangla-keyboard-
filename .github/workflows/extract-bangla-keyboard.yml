@@ -1,0 +1,46 @@
+name: Extract Bangla Keyboard ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install unzip
+        run: sudo apt-get update && sudo apt-get install -y unzip
+
+      - name: Verify and extract ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f bangla-key.zip || { echo "bangla-key.zip not found"; exit 1; }
+          if unzip -Z1 bangla-key.zip | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
+            echo "Unsafe path detected in ZIP; extraction stopped."
+            exit 1
+          fi
+          mkdir -p bangla-key-unpacked
+          unzip -o bangla-key.zip -d bangla-key-unpacked
+          echo "Extracted file count:"
+          find bangla-key-unpacked -type f | wc -l
+          echo "Top-level extracted entries:"
+          find bangla-key-unpacked -mindepth 1 -maxdepth 2 -print | head -100
+
+      - name: Commit extracted project files
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bangla-key-unpacked
+          if git diff --cached --quiet; then
+            echo "No extracted file changes to commit."
+          else
+            git commit -m "Extract Bangla Keyboard project ZIP"
+            git push
+          fi
