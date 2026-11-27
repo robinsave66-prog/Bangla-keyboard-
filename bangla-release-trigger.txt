@@ -1,1 +1,1 @@
-Trigger signed Bangla Keyboard release build (retry 2).
+Run layout regression tests and rebuild signed Bangla Keyboard release.
