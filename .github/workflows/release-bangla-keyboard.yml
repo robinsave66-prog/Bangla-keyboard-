@@ -45,6 +45,9 @@ jobs:
           curl --fail --location --retry 3 'https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf' -o bangla-key-unpacked/app/src/main/res/font/plus_jakarta_sans.ttf
           test -s bangla-key-unpacked/app/src/main/res/font/noto_sans_bengali.ttf
           test -s bangla-key-unpacked/app/src/main/res/font/plus_jakarta_sans.ttf
+      - name: Run Bengali layout and keyboard regression tests
+        working-directory: bangla-key-unpacked
+        run: gradle --no-daemon :app:testDebugUnitTest
       - name: Build signed release APK
         working-directory: bangla-key-unpacked
         run: gradle --no-daemon :app:assembleRelease
