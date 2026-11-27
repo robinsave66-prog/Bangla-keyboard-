@@ -20,6 +20,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
+      - name: Inspect original ZIP icon resources without changing source
+        run: |
+          set -euo pipefail
+          echo "=== Original manifest from uploaded ZIP ==="
+          unzip -p bangla-key.zip '*/src/main/AndroidManifest.xml' | sed -n '1,220p'
+          echo "=== Original icon resource entries and sizes ==="
+          unzip -l bangla-key.zip | grep -E 'res/(mipmap|drawable).*(ic_launcher|bangla_keyboard_icon)' || true
+          echo "=== Current manifest icon references ==="
+          grep -n 'android:icon\|android:roundIcon' bangla-key-unpacked/app/src/main/AndroidManifest.xml
       - name: Restore required Google Fonts assets
         run: |
           set -euo pipefail
