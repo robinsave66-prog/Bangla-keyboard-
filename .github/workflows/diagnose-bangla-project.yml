@@ -1,0 +1,62 @@
+name: Diagnose Bangla Keyboard Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect original ZIP and extracted Gradle project
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, zipfile
+          archive = "bangla-key.zip"
+          if not os.path.isfile(archive):
+              raise SystemExit("ERROR: bangla-key.zip is missing from repository root.")
+          print("=== ORIGINAL ZIP: PROJECT/BUILD FILES ===")
+          with zipfile.ZipFile(archive) as z:
+              names = z.namelist()
+              for n in names:
+                  base = n.rstrip("/").split("/")[-1]
+                  if base in {"settings.gradle.kts", "build.gradle.kts", "libs.versions.toml",
+                              "gradle-wrapper.properties", "gradlew", "gradle-wrapper.jar",
+                              "AndroidManifest.xml", "app"}:
+                      info = z.getinfo(n)
+                      print(f"{info.file_size:>10} bytes  {n}")
+              print(f"ZIP entries: {len(names)}")
+          print("\n=== EXTRACTED PROJECT FILES ===")
+          root = "bangla-key-unpacked"
+          expected = [
+              "settings.gradle.kts",
+              "build.gradle.kts",
+              "gradle/libs.versions.toml",
+              "gradle/wrapper/gradle-wrapper.properties",
+              "gradlew",
+              "gradle/wrapper/gradle-wrapper.jar",
+              "app/build.gradle.kts",
+              "app/src/main/AndroidManifest.xml",
+          ]
+          for rel in expected:
+              p = os.path.join(root, rel)
+              if os.path.isfile(p):
+                  print(f"{os.path.getsize(p):>10} bytes  {rel}")
+              else:
+                  print(f"{'MISSING':>10}         {rel}")
+          print("\n=== SOURCE TREE COUNTS ===")
+          src = os.path.join(root, "app/src/main")
+          kotlin = []
+          if os.path.isdir(src):
+              for d, _, fs in os.walk(src):
+                  kotlin += [os.path.join(d, f) for f in fs if f.endswith(".kt")]
+          print(f"Kotlin source files: {len(kotlin)}")
+          print(f"Manifest exists: {os.path.isfile(os.path.join(root, 'app/src/main/AndroidManifest.xml'))}")
+          PY
