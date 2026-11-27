@@ -20,6 +20,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
+      - name: Restore required Google Fonts assets
+        run: |
+          set -euo pipefail
+          mkdir -p bangla-key-unpacked/app/src/main/res/font
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosansbengali/NotoSansBengali%5Bwdth%2Cwght%5D.ttf' -o bangla-key-unpacked/app/src/main/res/font/noto_sans_bengali.ttf
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf' -o bangla-key-unpacked/app/src/main/res/font/plus_jakarta_sans.ttf
+          test -s bangla-key-unpacked/app/src/main/res/font/noto_sans_bengali.ttf
+          test -s bangla-key-unpacked/app/src/main/res/font/plus_jakarta_sans.ttf
       - name: Build debug APK
         working-directory: bangla-key-unpacked
         run: gradle --no-daemon :app:assembleDebug
