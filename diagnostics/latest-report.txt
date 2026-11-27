@@ -1,0 +1,23 @@
+=== ORIGINAL ZIP: PROJECT/BUILD FILES ===
+         0 bytes  app/
+      2083 bytes  app/src/main/AndroidManifest.xml
+      5671 bytes  app/build.gradle.kts
+         0 bytes  build.gradle.kts
+         0 bytes  gradle/libs.versions.toml
+         0 bytes  gradle/wrapper/gradle-wrapper.properties
+         0 bytes  settings.gradle.kts
+ZIP entries: 130
+
+=== EXTRACTED PROJECT FILES ===
+         0 bytes  settings.gradle.kts
+         0 bytes  build.gradle.kts
+         0 bytes  gradle/libs.versions.toml
+         0 bytes  gradle/wrapper/gradle-wrapper.properties
+   MISSING         gradlew
+   MISSING         gradle/wrapper/gradle-wrapper.jar
+      5671 bytes  app/build.gradle.kts
+      2083 bytes  app/src/main/AndroidManifest.xml
+
+=== SOURCE TREE COUNTS ===
+Kotlin source files: 26
+Manifest exists: True
