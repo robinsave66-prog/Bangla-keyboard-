@@ -28,7 +28,7 @@ jobs:
           echo "=== Original icon resource entries and sizes ==="
           unzip -l bangla-key.zip | grep -E 'res/(mipmap|drawable).*(ic_launcher|bangla_keyboard_icon)' || true
           echo "=== Current manifest icon references ==="
-          grep -n 'android:icon\|android:roundIcon' bangla-key-unpacked/app/src/main/AndroidManifest.xml
+          grep -n 'android:icon\|android:roundIcon' bangla-key-unpacked/app/src/main/AndroidManifest.xml || true
       - name: Restore required Google Fonts assets
         run: |
           set -euo pipefail
