@@ -48,6 +48,14 @@ jobs:
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | tee /tmp/badging.txt
           grep -q "package: name='com.habib.banglakeyboard.debug'" /tmp/badging.txt
           grep -q "sdkVersion:'26'" /tmp/badging.txt
+      - name: Verify native Bengali IME service in packaged APK
+        run: |
+          set -euo pipefail
+          APK="bangla-key-unpacked/app/build/outputs/apk/debug/app-debug.apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump xmltree "$APK" AndroidManifest.xml | tee /tmp/manifest-tree.txt
+          grep -q 'com.example.ime.BanglaInputMethodService' /tmp/manifest-tree.txt
+          grep -q 'android.view.InputMethod' /tmp/manifest-tree.txt
+          grep -q 'android.permission.BIND_INPUT_METHOD' /tmp/manifest-tree.txt
       - name: Publish verified debug APK for installation testing
         run: |
           mkdir -p artifacts
