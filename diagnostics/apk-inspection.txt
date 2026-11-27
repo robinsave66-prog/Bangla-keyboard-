@@ -1,0 +1,318 @@
+=== APK FILE ===
+bangla-key-unpacked/files/Bangla_Keyboard.apk | 17039709 bytes
+
+=== MANIFEST ===
+com.aistudio.banglakeyboard.xkqmzp
+24
+36
+1
+1.0.0
+
+=== SIGNATURE ===
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: 44f0475f3d59539fb71022d339000246f8ed662ec909f79bb525893efb379021
+Signer #1 certificate SHA-1 digest: c9b6b2b51a09be833463aa77bdf31f9c4faa6b5f
+Signer #1 certificate MD5 digest: 4707989cb9f4c1bf37b2193b68f7d1c9
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 01ca3819cde368a624fa95d8bb7cb824095d5eff4ce252bdc333cded85fd3f81
+Signer #1 public key SHA-1 digest: 0721a860b4ed3b8644251b989a53e9ccc4eadc2d
+Signer #1 public key MD5 digest: 8313635df83e488f06573f29bb28fc6a
+
+=== APK CONTENTS: DEX / LIBRARIES / RESOURCES ===
+ 44310348  1981-01-01 01:01   classes.dex
+   104312  1981-01-01 01:01   classes10.dex
+    22756  1981-01-01 01:01   classes11.dex
+ 11091388  1981-01-01 01:01   classes12.dex
+    36300  1981-01-01 01:01   classes2.dex
+    12728  1981-01-01 01:01   classes3.dex
+    59588  1981-01-01 01:01   classes4.dex
+     5296  1981-01-01 01:01   classes5.dex
+   212844  1981-01-01 01:01   classes6.dex
+    24840  1981-01-01 01:01   classes7.dex
+    16948  1981-01-01 01:01   classes8.dex
+   132648  1981-01-01 01:01   classes9.dex
+    10096  1981-01-01 01:01   lib/arm64-v8a/libandroidx.graphics.path.so
+     7252  1981-01-01 01:01   lib/armeabi-v7a/libandroidx.graphics.path.so
+     9284  1981-01-01 01:01   lib/x86/libandroidx.graphics.path.so
+    10760  1981-01-01 01:01   lib/x86_64/libandroidx.graphics.path.so
+     7636  1981-01-01 01:01   AndroidManifest.xml
+   419672  1981-01-01 01:01   resources.arsc
+
+=== GRADLE ALIASES USED BY APP MODULE ===
+libs.accompanist.permissions
+libs.androidx.activity.compose
+libs.androidx.camera.camera2
+libs.androidx.camera.core
+libs.androidx.camera.lifecycle
+libs.androidx.camera.view
+libs.androidx.compose.bom
+libs.androidx.compose.material.icons.core
+libs.androidx.compose.material.icons.extended
+libs.androidx.compose.material3
+libs.androidx.compose.ui
+libs.androidx.compose.ui.graphics
+libs.androidx.compose.ui.test.junit4
+libs.androidx.compose.ui.test.manifest
+libs.androidx.compose.ui.tooling
+libs.androidx.compose.ui.tooling.preview
+libs.androidx.core
+libs.androidx.core.ktx
+libs.androidx.credentials
+libs.androidx.credentials.play.services
+libs.androidx.datastore.preferences
+libs.androidx.espresso.core
+libs.androidx.junit
+libs.androidx.lifecycle.runtime.compose
+libs.androidx.lifecycle.runtime.ktx
+libs.androidx.lifecycle.viewmodel.compose
+libs.androidx.navigation.compose
+libs.androidx.room.compiler
+libs.androidx.room.ktx
+libs.androidx.room.runtime
+libs.androidx.runner
+libs.coil.compose
+libs.converter.moshi
+libs.firebase.ai
+libs.firebase.appcheck.debug
+libs.firebase.appcheck.recaptcha
+libs.firebase.auth
+libs.firebase.bom
+libs.firebase.firestore
+libs.googleid
+libs.junit
+libs.kotlinx.coroutines.android
+libs.kotlinx.coroutines.core
+libs.kotlinx.coroutines.test
+libs.logging.interceptor
+libs.moshi.kotlin
+libs.moshi.kotlin.codegen
+libs.okhttp
+libs.play.services.location
+libs.plugins.android.application
+libs.plugins.google.devtools.ksp
+libs.plugins.google.services
+libs.plugins.kotlin.compose
+libs.plugins.secrets
+libs.retrofit
+libs.robolectric
+
+=== KOTLIN IMPORTS OUTSIDE JAVA/KOTLIN STANDARD LIBRARIES ===
+import android.Manifest
+import android.app.Activity
+import android.app.Application
+import android.content.BroadcastReceiver
+import android.content.ClipboardManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.SharedPreferences
+import android.content.pm.PackageManager
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.inputmethodservice.InputMethodService
+import android.media.AudioManager
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+import android.provider.Settings
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import android.text.InputType
+import android.text.TextUtils
+import android.util.AttributeSet
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
+import android.view.inputmethod.InputMethodManager
+import android.widget.GridLayout
+import android.widget.HorizontalScrollView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Keyboard
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.MainActivity
+import com.example.R
+import com.example.ime.BanglaInputMethodService
+import com.example.ime.clipboard.ClipboardEntry
+import com.example.ime.clipboard.ClipboardRepository
+import com.example.ime.emoji.EmojiCategory
+import com.example.ime.emoji.EmojiEntry
+import com.example.ime.emoji.EmojiRepository
+import com.example.ime.engine.TextInputProcessor
+import com.example.ime.layout.AlternateKey
+import com.example.ime.layout.BanglaLayouts
+import com.example.ime.layout.EnglishLayouts
+import com.example.ime.layout.KeyAction
+import com.example.ime.layout.KeySpec
+import com.example.ime.layout.KeyboardLanguage
+import com.example.ime.layout.KeyboardLayoutSpec
+import com.example.ime.layout.KeyboardPage
+import com.example.ime.prefs.KeyboardPreferences
+import com.example.ime.prefs.KeyboardSettings
+import com.example.ime.suggestions.SuggestionEngine
+import com.example.ime.theme.KeyboardThemePalette
+import com.example.ime.theme.KeyboardThemePreset
+import com.example.ime.ui.BanglaKeyboardView
+import com.example.ime.ui.KeyboardContainerView
+import com.example.ime.ui.KeyboardFeedbackManager
+import com.example.ime.voice.VoiceInputController
+import com.example.ime.voice.VoicePermissionActivity
+import com.example.ui.ImeStatus
+import com.example.ui.MainViewModel
+import com.example.ui.screens.SettingsScreen
+import com.example.ui.screens.SetupAndTestScreen
+import com.example.ui.screens.ThemesScreen
+import com.example.ui.theme.BanglaKeyboardTheme
+import com.example.ui.theme.NotoBengaliFontFamily
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import org.json.JSONArray
+import org.json.JSONObject
+
+=== MANIFEST-DECLARED COMPONENTS ===
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+            <action android:name="android.speech.RecognitionService" />
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+            android:name=".MainActivity"
+            android:exported="true"
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            android:name=".ime.voice.VoicePermissionActivity"
+            android:exported="false"
+            android:name=".ime.BanglaInputMethodService"
+            android:exported="true"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+                <action android:name="android.view.InputMethod" />
+                android:name="android.view.im"
