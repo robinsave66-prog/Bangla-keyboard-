@@ -16,6 +16,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Install Android SDK inspection tools
+        uses: android-actions/setup-android@v3
+      - name: Install platform and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
       - name: Inspect APK metadata and source dependency aliases
         shell: bash
         run: |
@@ -28,37 +36,21 @@ jobs:
             echo "=== APK FILE ==="
             stat -c '%n | %s bytes' "$APK"
             echo
-            echo "=== APK TOOLING ==="
-            SDK_ROOT="${ANDROID_SDK_ROOT:-$HOME/.android/sdk}"
-            APKANALYZER="$(find "$SDK_ROOT" -type f -name apkanalyzer 2>/dev/null | head -1 || true)"
-            APKSIGNER="$(find "$SDK_ROOT" -type f -name apksigner 2>/dev/null | head -1 || true)"
-            AAPT="$(find "$SDK_ROOT" -type f -name aapt 2>/dev/null | head -1 || true)"
-            echo "SDK_ROOT=$SDK_ROOT"
-            echo "apkanalyzer=${APKANALYZER:-MISSING}"
-            echo "apksigner=${APKSIGNER:-MISSING}"
-            echo "aapt=${AAPT:-MISSING}"
-            if [ -n "$APKANALYZER" ]; then
-              echo
-              echo "=== MANIFEST ==="
-              "$APKANALYZER" manifest application-id "$APK"
-              "$APKANALYZER" manifest min-sdk "$APK"
-              "$APKANALYZER" manifest target-sdk "$APK"
-              "$APKANALYZER" manifest version-code "$APK"
-              "$APKANALYZER" manifest version-name "$APK"
-            elif [ -n "$AAPT" ]; then
-              "$AAPT" dump badging "$APK" | head -30
-            fi
-            if [ -n "$APKSIGNER" ]; then
-              echo
-              echo "=== SIGNATURE ==="
-              "$APKSIGNER" verify --verbose --print-certs "$APK"
-            fi
+            echo "=== MANIFEST ==="
+            apkanalyzer manifest application-id "$APK"
+            apkanalyzer manifest min-sdk "$APK"
+            apkanalyzer manifest target-sdk "$APK"
+            apkanalyzer manifest version-code "$APK"
+            apkanalyzer manifest version-name "$APK"
+            echo
+            echo "=== SIGNATURE ==="
+            apksigner verify --verbose --print-certs "$APK"
             echo
             echo "=== APK CONTENTS: DEX / LIBRARIES / RESOURCES ==="
-            unzip -l "$APK" | grep -E 'classes[0-9]*\\.dex|lib/|resources.arsc|AndroidManifest.xml' | head -80 || true
+            unzip -l "$APK" | grep -E 'classes[0-9]*\.dex|lib/|resources.arsc|AndroidManifest.xml' | head -80 || true
             echo
             echo "=== GRADLE ALIASES USED BY APP MODULE ==="
-            grep -RhoE 'libs\\.[A-Za-z0-9_.]+' bangla-key-unpacked/app/build.gradle.kts | sort -u
+            grep -RhoE 'libs\.[A-Za-z0-9_.]+' bangla-key-unpacked/app/build.gradle.kts | sort -u || true
             echo
             echo "=== KOTLIN IMPORTS OUTSIDE JAVA/KOTLIN STANDARD LIBRARIES ==="
             grep -RhoE '^import [A-Za-z_][A-Za-z0-9_.]*' bangla-key-unpacked/app/src/main/java --include='*.kt' | sort -u
@@ -71,6 +63,6 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$REPORT"
           if ! git diff --cached --quiet; then
-            git commit -m 'Inspect existing keyboard APK metadata'
+            git commit -m 'Record existing keyboard APK inspection'
             git push
           fi
