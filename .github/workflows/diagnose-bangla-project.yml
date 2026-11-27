@@ -8,7 +8,7 @@ on:
       - '.github/workflows/diagnose-bangla-project.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   diagnose:
@@ -21,6 +21,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          exec > >(tee diagnostics/latest-report.txt) 2>&1
+          mkdir -p diagnostics
           python3 - <<'PY'
           import os, zipfile
           archive = "bangla-key.zip"
@@ -64,3 +66,11 @@ jobs:
           print(f"Kotlin source files: {len(kotlin)}")
           print(f"Manifest exists: {os.path.isfile(os.path.join(root, 'app/src/main/AndroidManifest.xml'))}")
           PY
+          
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add diagnostics/latest-report.txt
+          if ! git diff --cached --quiet; then
+            git commit -m 'Add automated project diagnostic report'
+            git push
+          fi
