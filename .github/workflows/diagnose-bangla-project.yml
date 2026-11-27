@@ -21,8 +21,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          exec > >(tee diagnostics/latest-report.txt) 2>&1
           mkdir -p diagnostics
+          exec > >(tee diagnostics/latest-report.txt) 2>&1
           python3 - <<'PY'
           import os, zipfile
           archive = "bangla-key.zip"
