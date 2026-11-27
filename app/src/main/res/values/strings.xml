@@ -1,6 +1,0 @@
-<resources>
-    <string name="app_name">Bangla Keyboard</string>
-    <string name="ime_name">Bangla Keyboard</string>
-    <string name="subtype_bangla">Bangla (বাংলা)</string>
-    <string name="subtype_english">English (US)</string>
-</resources>
