@@ -1,1 +1,1 @@
-Build signed release with updated display name only.
+Build signed release with renamed display label and Robolectric SDK 35 test environment.
