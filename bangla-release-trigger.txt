@@ -1,1 +1,1 @@
-Build signed release using selected full Bangladesh flag and Bangla keyboard bitmap icon; remove default robot adaptive icon resources.
+Rebuild release after correcting launcher foreground resource to use the selected Bangladesh-flag bitmap.
