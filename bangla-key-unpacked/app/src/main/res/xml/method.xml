@@ -3,6 +3,7 @@
     android:settingsActivity="com.example.MainActivity"
     android:supportsSwitchingToNextInputMethod="true">
     <subtype
+        android:icon="@mipmap/ic_launcher"
         android:imeSubtypeLocale="bn_BD"
         android:imeSubtypeMode="keyboard"
         android:label="@string/subtype_bangla" />
