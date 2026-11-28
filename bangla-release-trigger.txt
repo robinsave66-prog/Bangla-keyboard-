@@ -1,1 +1,1 @@
-Run layout regression tests and rebuild signed Bangla Keyboard release.
+Build signed release with updated display name only.
