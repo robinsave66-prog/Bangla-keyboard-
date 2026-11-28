@@ -1,1 +1,1 @@
-Build signed release with selected Bangladesh-flag launcher icon.
+Build signed release with complete Bangladesh and Bangla keyboard launcher icon.
