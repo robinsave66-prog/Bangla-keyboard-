@@ -64,6 +64,18 @@ jobs:
           mkdir -p artifacts
           cp "$APK" artifacts/Bangla_Keyboard.apk
           sha256sum artifacts/Bangla_Keyboard.apk | tee artifacts/SHA256SUMS.txt
+      - name: Package complete editable project source
+        run: |
+          set -euo pipefail
+          zip -r artifacts/Bangla_Keyboard_Project_Source.zip \
+            bangla-key-unpacked .github bangla-key.zip bangla-release-trigger.txt \
+            -x '*/.gradle/*' '*/build/*' '*/.git/*'
+          unzip -t artifacts/Bangla_Keyboard_Project_Source.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bangla_Keyboard_Project_Source
+          path: artifacts/Bangla_Keyboard_Project_Source.zip
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: Bangla_Keyboard_Release
