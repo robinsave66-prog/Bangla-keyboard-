@@ -1,1 +1,1 @@
-Rebuild release after correcting launcher foreground resource to use the selected Bangladesh-flag bitmap.
+Build verified release APK and package full editable source ZIP for long-term backup.
