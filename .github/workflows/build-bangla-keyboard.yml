@@ -5,6 +5,11 @@ on:
     paths:
       - 'bangla-key-unpacked/**'
       - '.github/workflows/build-bangla-keyboard.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'bangla-key-unpacked/**'
+      - '.github/workflows/build-bangla-keyboard.yml'
   workflow_dispatch:
 permissions:
   contents: write
