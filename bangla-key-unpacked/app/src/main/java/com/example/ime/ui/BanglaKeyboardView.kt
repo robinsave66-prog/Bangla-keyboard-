@@ -215,7 +215,17 @@ class BanglaKeyboardView @JvmOverloads constructor(
         if (showBottomControlRow) {
             val ctrlTop = h - bottomControlH
             val ctrlSize = dp(46f)
-            globeRect = RectF(dp(10f), ctrlTop, dp(10f) + ctrlSize, h.toFloat())
+            val spaceKey = keyBoundsList.firstOrNull { it.key.action == KeyAction.SPACE }
+            if (spaceKey != null) {
+                val originalRight = spaceKey.rect.right
+                val globeWidth = dp(42f)
+                val globeLeft = (originalRight - globeWidth)
+                    .coerceAtLeast(spaceKey.rect.left + dp(36f))
+                spaceKey.rect.right = globeLeft
+                globeRect = RectF(globeLeft, spaceKey.rect.top, originalRight, spaceKey.rect.bottom)
+            } else {
+                globeRect = RectF()
+            }
             micRect = RectF(w - dp(10f) - ctrlSize, ctrlTop, w - dp(10f), h.toFloat())
         } else {
             globeRect = RectF()
